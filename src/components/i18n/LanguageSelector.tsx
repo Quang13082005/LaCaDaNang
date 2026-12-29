@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Globe, X, Check } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 import { trackLanguageChanged } from "@/lib/analytics/client";
@@ -28,7 +29,6 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({
   const sheetRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  // Close sheet on Escape key
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -84,7 +84,6 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({
 
   return (
     <div className={`relative ${className}`}>
-      {/* Reachable secondary trigger button */}
       <button
         ref={triggerRef}
         type="button"
@@ -92,37 +91,30 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-label={`${t("language.label")}: ${currentDisplayName}`}
-        className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-full border border-slate-200/90 bg-white/90 hover:bg-slate-50 active:bg-slate-100 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-2 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer select-none"
+        className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-full border border-slate-200/90 bg-white/95 hover:bg-sky-50/70 hover:border-sky-300 active:bg-slate-100 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-2 shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer select-none"
       >
         <Globe className="w-4 h-4 text-sky-600 shrink-0" aria-hidden="true" />
-        <span className="font-medium text-slate-800">{currentDisplayName}</span>
+        <span className="font-semibold text-slate-800">{currentDisplayName}</span>
       </button>
 
-      {/* Bottom Sheet Backdrop & Modal */}
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
-          {/* Backdrop */}
+      {isOpen && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-50 flex flex-col justify-end sm:justify-center sm:p-4">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
             onClick={() => setIsOpen(false)}
             aria-hidden="true"
           />
 
-          {/* Bottom Sheet Panel: Half-lower viewport, thumb-accessible */}
           <div
             ref={sheetRef}
             role="dialog"
             aria-modal="true"
             aria-label={t("language.selectTitle")}
-            className="relative z-10 w-full max-w-lg mx-auto bg-white rounded-t-[24px] p-5 shadow-2xl border-t border-slate-100 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] animate-in slide-in-from-bottom duration-200"
+            className="relative z-10 w-full max-w-lg mx-auto rounded-t-[28px] sm:rounded-[28px] p-5 bg-white shadow-2xl border border-slate-200/90 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:pb-5 animate-in slide-in-from-bottom duration-200"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-200/70">
               <div className="flex items-center gap-2">
-                <Globe
-                  className="w-4 h-4 text-sky-600 shrink-0"
-                  aria-hidden="true"
-                />
+                <Globe className="w-4 h-4 text-sky-600 shrink-0" aria-hidden="true" />
                 <h3 className="font-bold text-slate-900 text-sm sm:text-base">
                   {t("language.selectTitle")}
                 </h3>
@@ -131,13 +123,12 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label={t("language.close")}
-                className="w-10 h-10 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center text-slate-500 hover:text-slate-800 bg-white/90 hover:bg-slate-100 border border-slate-200/70 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Language Options List */}
             <div className="space-y-1.5 py-1" role="radiogroup">
               {OPTIONS.map((opt) => {
                 const isSelected =
@@ -150,10 +141,10 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => handleSelect(opt.id)}
-                    className={`w-full min-h-[48px] px-4 py-3 rounded-[14px] flex items-center justify-between transition-all cursor-pointer select-none text-left ${
+                    className={`w-full min-h-[48px] px-4 py-3 rounded-2xl flex items-center justify-between transition-all cursor-pointer select-none text-left ${
                       isSelected
-                        ? "bg-sky-50/90 text-sky-900 font-bold border border-sky-300 shadow-xs"
-                        : "bg-white hover:bg-slate-50 text-slate-700 font-medium border border-transparent"
+                        ? "bg-sky-50/95 text-sky-900 font-bold border border-sky-300 shadow-2xs"
+                        : "bg-white/90 hover:bg-white text-slate-700 font-medium border border-slate-200/60"
                     }`}
                   >
                     <div className="flex flex-col">
@@ -175,7 +166,8 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({
               })}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

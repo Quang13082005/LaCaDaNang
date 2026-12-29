@@ -79,12 +79,10 @@ export function RentalSuggestion({
     };
   }, [open]);
 
-  // Dark Launch & Empty Safety: Never show promotion leading to an empty catalog
   if (!loaded || !rentalData || !rentalData.vehicles || rentalData.vehicles.length === 0) {
     return null;
   }
 
-  // Calculate dynamic starting price strictly from verified active vehicles
   const minPrice = Math.min(...rentalData.vehicles.map((v) => v.dailyPriceVnd));
   const dynamicStartingPrice =
     locale === "vi"
@@ -132,7 +130,7 @@ export function RentalSuggestion({
         <button
           type="button"
           onClick={handleOpen}
-          className="mt-2 text-xs text-white bg-sky-950/60 hover:bg-sky-950/80 rounded-xl px-3 py-2 min-h-[44px] inline-flex items-center gap-2 max-w-[19rem] text-left transition-colors border border-white/15"
+          className="mt-2 text-xs text-white laca-glass-pill hover:bg-sky-950/75 rounded-full px-3.5 py-2 min-h-[44px] inline-flex items-center gap-2 max-w-[19rem] text-left transition-colors"
         >
           <Motorbike aria-hidden="true" size={18} className="shrink-0 text-amber-300" />
           <span>{t.hero}</span>
@@ -162,20 +160,18 @@ export function RentalSuggestion({
     <>
       <aside
         aria-label={t.title}
-        className="w-full rounded-2xl border border-amber-200/90 bg-white shadow-sm hover:shadow-md transition-shadow p-4 sm:p-5 flex flex-col gap-3"
+        className="w-full rounded-[22px] border border-amber-200/90 bg-gradient-to-br from-white via-amber-50/45 to-orange-50/45 shadow-[0_6px_22px_-10px_rgba(245,158,11,0.25)] hover:shadow-[0_10px_26px_-10px_rgba(245,158,11,0.35)] transition-shadow p-4 sm:p-5 flex flex-col gap-3"
       >
-        {/* Row 1: Context Badge + Dynamic Starting Price */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200/70">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100/90 text-amber-950 border border-amber-200/80">
             <Motorbike aria-hidden="true" size={15} className="shrink-0 text-amber-700" />
             <span>{t.suggestionBadge}</span>
           </span>
-          <span className="inline-flex items-center text-xs font-bold text-sky-800 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200/70">
+          <span className="inline-flex items-center text-xs font-extrabold text-sky-900 bg-sky-50 px-3 py-1 rounded-full border border-sky-200/80">
             {dynamicStartingPrice}
           </span>
         </div>
 
-        {/* Row 2: Headline + Benefit description */}
         <div className="space-y-1">
           <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
             {t.suggestionTitle}
@@ -185,12 +181,11 @@ export function RentalSuggestion({
           </p>
         </div>
 
-        {/* Row 3: Primary CTA Button */}
         <div className="pt-1 flex items-center justify-start">
           <button
             type="button"
             onClick={handleOpen}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 font-bold text-sm shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-sm transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
           >
             <span>{t.suggestionCta}</span>
             <ArrowRight aria-hidden="true" size={16} className="shrink-0" />

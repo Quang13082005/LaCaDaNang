@@ -61,16 +61,33 @@ const vi = {
   "action.navAria": "Thao tác khám phá",
 
   // Hero
+  "hero.badge": "ĐÀ NẴNG · GỢI Ý NHANH",
   "hero.description": "Tìm chỗ ăn, chơi và nghỉ ở Đà Nẵng.",
   "hero.imageAlt": "Cầu Rồng và sông Hàn lúc hoàng hôn ở Đà Nẵng",
 
-  // Home Intro (SEO & Guide)
+  // Home Intro (SEO, AEO & Guide)
   "home.intro.title": "Khám phá địa điểm Đà Nẵng cùng La Cà",
   "home.intro.description": "La Cà Đà Nẵng hỗ trợ bạn tìm nhanh nơi ăn uống, điểm vui chơi, quán cà phê và cơ sở lưu trú tại thành phố Đà Nẵng. Lựa chọn danh mục theo nhu cầu để nhận gợi ý phù hợp và xem vị trí địa điểm trên Google Maps.",
   "home.intro.guideTitle": "Cách khám phá địa điểm nhanh chóng",
   "home.intro.guideStep1": "1. Chọn nhu cầu: ĂN GÌ, ĐI ĐÂU, BÂY GIỜ LÀM GÌ hoặc Ở ĐÂU.",
   "home.intro.guideStep2": "2. Chọn sở thích phù hợp để nhận ngay các gợi ý sát nhu cầu.",
   "home.intro.guideStep3": "3. Xem chi tiết thông tin và xem vị trí địa điểm trên Google Maps khi cần.",
+  "home.intro.directoryTitle": "Danh bạ địa điểm Đà Nẵng theo khu vực",
+  "home.intro.faqTitle": "Câu hỏi thường gặp về La Cà Đà Nẵng",
+  "home.intro.faq1.q": "La Cà Đà Nẵng gợi ý địa điểm như thế nào?",
+  "home.intro.faq1.a": "Bạn chỉ cần chọn nhu cầu (Ăn gì, Đi đâu, Ở đâu hoặc Bây giờ làm gì) và gu phù hợp, hệ thống trả về tối đa 3 địa điểm thực tế kèm địa chỉ và liên kết Google Maps.",
+  "home.intro.faq2.q": "Có tìm được quán ăn, cafe hay điểm chơi gần vị trí hiện tại không?",
+  "home.intro.faq2.a": "Có. Bạn có thể bật nút Gần tôi (tùy chọn, không tự thu thập GPS nền) để tìm địa điểm trong bán kính 1 km, 3 km hoặc 5 km quanh bạn tại Đà Nẵng.",
+  "home.intro.faq3.q": "Trang có hỗ trợ danh bạ đầy đủ và đa ngôn ngữ không?",
+  "home.intro.faq3.a": "Có. La Cà Đà Nẵng cung cấp danh mục Ăn uống, Cà phê, Vui chơi, Lưu trú theo từng trang chi tiết và hỗ trợ Tiếng Việt, English, 한국어, Русский, 简体中文.",
+
+  // Detail & Privacy helpers
+  "now.privacyNote": "Vị trí chỉ được dùng tạm thời trên thiết bị để tính khoảng cách, không lưu tọa độ GPS.",
+  "detail.address": "Địa chỉ",
+  "detail.area": "Khu vực",
+  "detail.category": "Phân loại",
+  "detail.about": "Thông tin địa điểm",
+  "detail.breadcrumb": "Đường dẫn trang",
 
   // Results & Counts
   "results.title": "Gợi ý địa điểm",
@@ -208,16 +225,33 @@ const en: Dictionary = {
     "action.navAria": "Discovery actions",
 
     // Hero
+    "hero.badge": "DA NANG · QUICK GUIDE",
     "hero.description": "Find food, activities and places to stay in Da Nang.",
     "hero.imageAlt": "Dragon Bridge and the Han River at sunset in Da Nang",
 
-    // Home Intro (SEO & Guide)
+    // Home Intro (SEO, AEO & Guide)
     "home.intro.title": "Explore Da Nang with La Cà",
     "home.intro.description": "La Cà Da Nang helps you quickly find dining spots, attractions, cafés, and accommodations across Da Nang. Select your current need to get suitable suggestions and view places on Google Maps.",
     "home.intro.guideTitle": "Quick discovery guide",
     "home.intro.guideStep1": "1. Choose an intent: What to eat, Where to go, What to do now, or Where to stay.",
     "home.intro.guideStep2": "2. Select your preference to view targeted suggestions instantly.",
     "home.intro.guideStep3": "3. Check place details and view the place on Google Maps when needed.",
+    "home.intro.directoryTitle": "Browse Da Nang directory by category",
+    "home.intro.faqTitle": "Frequently asked questions",
+    "home.intro.faq1.q": "How does La Cà Da Nang suggest places?",
+    "home.intro.faq1.a": "Pick an intent (Eat, Go, Stay, or What to do now) and a preference to get up to 3 curated venues with listed addresses and direct Google Maps links.",
+    "home.intro.faq2.q": "Can I find food, cafés, or attractions near my current location?",
+    "home.intro.faq2.a": "Yes. Tap Near me (opt-in only, never tracked in the background) to discover places within 1 km, 3 km, or 5 km in Da Nang.",
+    "home.intro.faq3.q": "Does La Cà Da Nang support full place directories and multiple languages?",
+    "home.intro.faq3.a": "Yes. You can browse dedicated pages for Eat & drink, Cafés, Things to do, and Stay in Vietnamese, English, Korean, Russian, and Simplified Chinese.",
+
+    // Detail & Privacy helpers
+    "now.privacyNote": "Your location is used temporarily to compute distance and is never stored.",
+    "detail.address": "Address",
+    "detail.area": "District / Area",
+    "detail.category": "Category",
+    "detail.about": "About this place",
+    "detail.breadcrumb": "Breadcrumb",
 
     // Results & Counts
     "results.title": "Suggested places",
@@ -352,16 +386,33 @@ const ko: Dictionary = {
     "action.navAria": "탐색 작업",
 
     // Hero
+    "hero.badge": "다낭 · 빠른 가이드",
     "hero.description": "다낭의 맛집, 즐길 거리와 숙소를 찾아보세요.",
     "hero.imageAlt": "다낭의 석양 속 용다리와 한강",
 
-    // Home Intro (SEO & Guide)
+    // Home Intro (SEO, AEO & Guide)
     "home.intro.title": "라카 다낭과 함께하는 다낭 장소 탐색",
     "home.intro.description": "라카 다낭은 다낭의 음식점, 즐길 거리, 카페, 숙소를 빠르게 찾을 수 있도록 도와줍니다. 원하는 카테고리를 선택해 알맞은 추천 장소를 확인하고 Google 지도에서 장소 위치를 확인해보세요.",
     "home.intro.guideTitle": "빠른 장소 탐색 방법",
     "home.intro.guideStep1": "1. 활동 선택: 먹거리, 명소, 지금 할 일, 또는 숙소 중 하나를 선택합니다.",
     "home.intro.guideStep2": "2. 원하는 테마를 선택하여 알맞은 추천 장소를 바로 확인합니다.",
     "home.intro.guideStep3": "3. 상세 정보를 확인하고 필요할 때 Google 지도에서 장소 위치를 확인하세요.",
+    "home.intro.directoryTitle": "카테고리별 다낭 장소 디렉터리",
+    "home.intro.faqTitle": "자주 묻는 질문",
+    "home.intro.faq1.q": "라카 다낭은 어떤 방식으로 장소를 추천하나요?",
+    "home.intro.faq1.a": "먹거리, 명소, 숙소 또는 지금 할 일을 선택하고 취향을 고르면 주소와 Google 지도 링크가 포함된 최대 3곳의 실제 장소를 보여줍니다.",
+    "home.intro.faq2.q": "내 주변의 식당이나 카페를 찾을 수 있나요?",
+    "home.intro.faq2.a": "네. '내 주변' 버튼을 누르면(선택 사항이며 백그라운드 추적 없음) 다낭 내 1km, 3km, 5km 반경의 장소를 찾아드립니다.",
+    "home.intro.faq3.q": "전체 디렉터리와 다국어를 지원하나요?",
+    "home.intro.faq3.a": "네. 먹거리, 카페, 즐길 거리, 숙박 디렉터리와 베트남어, 영어, 한국어, 러시아어, 중국어(간체)를 지원합니다.",
+
+    // Detail & Privacy helpers
+    "now.privacyNote": "위치 정보는 거리 계산에만 일시적으로 사용되며 저장되지 않습니다.",
+    "detail.address": "주소",
+    "detail.area": "지역",
+    "detail.category": "카테고리",
+    "detail.about": "장소 정보",
+    "detail.breadcrumb": "탐색 경로",
 
     // Results & Counts
     "results.title": "추천 장소",
@@ -496,16 +547,33 @@ const ru: Dictionary = {
   "action.navAria": "Действия по поиску",
 
   // Hero
+  "hero.badge": "ДАНАНГ · ГИД",
   "hero.description": "Найдите, где поесть, отдохнуть и остановиться в Дананге.",
   "hero.imageAlt": "Мост Дракона и река Хан на закате в Дананге",
 
-  // Home Intro (SEO & Guide)
+  // Home Intro (SEO, AEO & Guide)
   "home.intro.title": "Исследуйте Дананг вместе с La Cà",
   "home.intro.description": "La Cà Đà Nẵng поможет вам быстро найти рестораны, достопримечательности, кафе и отели в городе Дананг. Выберите категорию по вашим потребностям, чтобы получить подходящие рекомендации и посмотреть расположение на Google Maps.",
   "home.intro.guideTitle": "Как быстро найти подходящее место",
   "home.intro.guideStep1": "1. Выберите цель: Где поесть, Куда сходить, Чем заняться сейчас или Где остановиться.",
   "home.intro.guideStep2": "2. Укажите ваши предпочтения, чтобы сразу получить точные варианты.",
   "home.intro.guideStep3": "3. Изучите информацию о месте и при необходимости посмотрите его на Google Maps.",
+  "home.intro.directoryTitle": "Каталог мест Дананга по категориям",
+  "home.intro.faqTitle": "Частые вопросы о La Cà Đà Nẵng",
+  "home.intro.faq1.q": "Как La Cà Đà Nẵng подбирает места?",
+  "home.intro.faq1.a": "Выберите цель (еда, прогулка, жилье или маршрут на сейчас) и предпочтение — система покажет до 3 реальных мест с адресами и ссылками на Google Maps.",
+  "home.intro.faq2.q": "Можно ли искать кафе и рестораны рядом со мной?",
+  "home.intro.faq2.a": "Да. Нажмите «Рядом со мной» (только по вашему разрешению), чтобы найти места в радиусе 1, 3 или 5 км в Дананге.",
+  "home.intro.faq3.q": "Есть ли полный каталог и поддержка нескольких языков?",
+  "home.intro.faq3.a": "Да, доступны разделы Еда и напитки, Кафе, Развлечения и Жилье на вьетнамском, английском, корейском, русском и упрощенном китайском языках.",
+
+  // Detail & Privacy helpers
+  "now.privacyNote": "Геопозиция используется временно только для расчета расстояния и не сохраняется.",
+  "detail.address": "Адрес",
+  "detail.area": "Район",
+  "detail.category": "Категория",
+  "detail.about": "О месте",
+  "detail.breadcrumb": "Навигация",
 
   // Results & Counts
   "results.title": "Рекомендованные места",
@@ -639,16 +707,33 @@ const zh: Dictionary = {
   "action.navAria": "探索操作",
 
   // Hero
+  "hero.badge": "岘港 · 快捷指南",
   "hero.description": "寻找岘港的美食、游玩好去处与精选住宿。",
   "hero.imageAlt": "岘港日落时分的龙桥与汉江",
 
-  // Home Intro (SEO & Guide)
+  // Home Intro (SEO, AEO & Guide)
   "home.intro.title": "与 La Cà 一起探索岘港精彩地点",
   "home.intro.description": "La Cà Đà Nẵng 帮助您快速查找岘港市内的餐饮美食、游玩景点、特色咖啡厅与住宿设施。根据需求选择分类，即可获取贴心建议并在 Google 地图上查看地点位置。",
   "home.intro.guideTitle": "快速探索指南",
   "home.intro.guideStep1": "1. 选择需求：吃什么、去哪里、现在做什么或住哪里。",
   "home.intro.guideStep2": "2. 选择符合的心仪偏好，立即获取精准推荐。",
   "home.intro.guideStep3": "3. 查看详细信息，需要时可在 Google 地图上查看具体位置。",
+  "home.intro.directoryTitle": "按分类浏览岘港地点目录",
+  "home.intro.faqTitle": "常见问题",
+  "home.intro.faq1.q": "La Cà Đà Nẵng 如何为您推荐地点？",
+  "home.intro.faq1.a": "只需选择出行需求（美食、游玩、住宿或当前时段行程）与偏好标签，系统即返回最多 3 个包含详细地址与 Google 地图链接的真实地点。",
+  "home.intro.faq2.q": "可以搜索当前位置附近的餐厅或咖啡厅吗？",
+  "home.intro.faq2.a": "可以。点击“我的附近”（仅在您授权时临时使用，不后台记录坐标）即可查找岘港 1 公里、3 公里或 5 公里内的地点。",
+  "home.intro.faq3.q": "是否提供完整目录与多语言支持？",
+  "home.intro.faq3.a": "支持。页面提供美食餐饮、特色咖啡、休闲游玩与住宿目录，并支持越南语、英语、韩语、俄语及简体中文。",
+
+  // Detail & Privacy helpers
+  "now.privacyNote": "您的位置仅用于临时计算距离，绝不会被存储或记录。",
+  "detail.address": "地址",
+  "detail.area": "区域",
+  "detail.category": "分类",
+  "detail.about": "地点详情",
+  "detail.breadcrumb": "当前位置",
 
   // Results & Counts
   "results.title": "推荐地点",

@@ -119,7 +119,12 @@ function runBuild(root, mode) {
     fs.writeFileSync(path.join(workspace, 'verification.json'), JSON.stringify({ mode, report, protectedEnv, inventory }, null, 2));
     console.log('PASS: clean artifacts published; originals unchanged. Runtime DATABASE_URL binding required.');
     return { workspace, report };
-  } finally { verifyHashes(protectedEnv); }
+  } finally {
+    verifyHashes(protectedEnv);
+    if (process.env.KEEP_BUILD_WORKSPACE !== '1') {
+      try { fs.rmSync(workspace, { recursive: true, force: true }); } catch { /* best-effort cleanup */ }
+    }
+  }
 }
 module.exports = { cleanEnvironment, validatePublicEnv, snapshotEnv, copyInput, verifyHashes, runBuild };
 if (require.main === module) {

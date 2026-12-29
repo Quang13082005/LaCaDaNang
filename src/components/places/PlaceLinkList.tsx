@@ -19,7 +19,7 @@ export function PlaceLinkList({
   navType?: "place" | "browse";
 }) {
   return (
-    <ul className="divide-y divide-slate-200">
+    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       {places.map((p) => {
         const where = [
           p.address,
@@ -36,12 +36,16 @@ export function PlaceLinkList({
                   saveNavSource(currentPath, navType);
                 }
               }}
-              className="block min-h-[44px] py-2.5"
+              className="group block h-full min-h-[44px] rounded-2xl bg-white hover:bg-sky-50/60 border border-slate-200/80 hover:border-sky-300 px-3.5 py-3 shadow-2xs transition-colors"
             >
-              <span className="block font-semibold text-sky-700 underline decoration-sky-200 underline-offset-4">
+              <span className="block font-bold text-sm sm:text-[15px] text-sky-800 group-hover:text-sky-700 leading-snug">
                 {p.name}
               </span>
-              {where && <span className="block text-sm text-slate-600">{where}</span>}
+              {where && (
+                <span className="block text-xs sm:text-[13px] text-slate-600 mt-1 leading-relaxed">
+                  {where}
+                </span>
+              )}
             </a>
           </li>
         );

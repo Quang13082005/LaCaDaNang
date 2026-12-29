@@ -48,7 +48,6 @@ export function AnalyticsConsentBanner() {
     setConsent("denied");
   }, []);
 
-  // Keyboard navigation: Escape key closes modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && showModal) {
@@ -147,34 +146,29 @@ export function AnalyticsConsentBanner() {
 
   return (
     <>
-      {/* 1. Mobile-First Bottom Consent Banner (only when consent is undecided) */}
       {consent === null && (
         <aside
           role="region"
           aria-label={t.bannerTitle}
-          className="fixed bottom-3 sm:bottom-4 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-md z-40 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-slate-200/90 text-slate-900 transition-all duration-200"
+          className="fixed bottom-3 sm:bottom-4 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-[360px] z-40 rounded-3xl p-4 bg-white/95 backdrop-blur-xl border border-slate-200/90 text-slate-900 shadow-[0_14px_38px_-10px_rgba(15,23,42,0.22)] transition-all duration-200"
         >
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-slate-900">
-                {t.bannerTitle}
-              </h2>
+              <h2 className="text-sm font-bold text-slate-900">{t.bannerTitle}</h2>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              {t.bannerDesc}
-            </p>
+            <p className="text-xs text-slate-600 leading-relaxed">{t.bannerDesc}</p>
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="button"
                 onClick={handleAccept}
-                className="flex-1 min-h-[44px] py-2.5 px-3 bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white font-semibold rounded-xl text-xs sm:text-sm transition-colors text-center inline-flex items-center justify-center cursor-pointer shadow-sm"
+                className="flex-1 min-h-[44px] py-2.5 px-3 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold rounded-full text-xs sm:text-sm transition-all text-center inline-flex items-center justify-center cursor-pointer shadow-sm"
               >
                 {t.accept}
               </button>
               <button
                 type="button"
                 onClick={handleDecline}
-                className="flex-1 min-h-[44px] py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-medium rounded-xl text-xs sm:text-sm transition-colors text-center inline-flex items-center justify-center cursor-pointer"
+                className="flex-1 min-h-[44px] py-2.5 px-3 bg-white/90 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium rounded-full text-xs sm:text-sm transition-colors text-center inline-flex items-center justify-center cursor-pointer"
               >
                 {t.decline}
               </button>
@@ -183,45 +177,37 @@ export function AnalyticsConsentBanner() {
         </aside>
       )}
 
-      {/* 2. Privacy & Analytics Settings Modal (Accessible dialog to change preferences later) */}
       {showModal && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="analytics-settings-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-slate-950/50 backdrop-blur-xs animate-in fade-in duration-200"
         >
-          <div className="w-full max-w-md bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2
-                id="analytics-settings-title"
-                className="text-base font-bold text-slate-900"
-              >
+          <div className="w-full max-w-md rounded-3xl p-5 bg-white/95 backdrop-blur-xl shadow-2xl border border-slate-200/90 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200/70 pb-3">
+              <h2 id="analytics-settings-title" className="text-base font-bold text-slate-900">
                 {t.settingsTitle}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="min-h-[44px] min-w-[44px] p-2 text-slate-400 hover:text-slate-600 rounded-lg inline-flex items-center justify-center"
+                className="min-h-[44px] min-w-[44px] p-2 text-slate-500 hover:text-slate-800 bg-white/80 hover:bg-slate-100 rounded-full inline-flex items-center justify-center cursor-pointer"
                 aria-label={t.closeAction}
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
-              {t.settingsDesc}
-            </p>
+            <p className="text-xs text-slate-600 leading-relaxed">{t.settingsDesc}</p>
 
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1">
-              <span className="font-semibold text-slate-700">
-                {t.statusLabel}
-              </span>
+            <div className="p-3 rounded-2xl bg-white/90 border border-slate-200/80 text-xs space-y-1">
+              <span className="font-semibold text-slate-700">{t.statusLabel}</span>
               <p
                 className={
                   consent === "granted"
-                    ? "font-medium text-emerald-600"
-                    : "font-medium text-slate-600"
+                    ? "font-semibold text-emerald-600"
+                    : "font-semibold text-slate-600"
                 }
               >
                 {consent === "granted" ? t.statusGranted : t.statusDenied}
@@ -236,7 +222,7 @@ export function AnalyticsConsentBanner() {
                     handleAccept();
                     setShowModal(false);
                   }}
-                  className="w-full min-h-[44px] py-2.5 px-4 bg-sky-500 hover:bg-sky-600 text-white font-semibold rounded-xl text-sm transition-colors text-center inline-flex items-center justify-center shadow-sm cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-4 bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold rounded-full text-sm transition-all text-center inline-flex items-center justify-center shadow-sm cursor-pointer"
                 >
                   {t.enableAction}
                 </button>
@@ -247,7 +233,7 @@ export function AnalyticsConsentBanner() {
                     handleDecline();
                     setShowModal(false);
                   }}
-                  className="w-full min-h-[44px] py-2.5 px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold rounded-xl text-sm transition-colors text-center inline-flex items-center justify-center cursor-pointer"
+                  className="w-full min-h-[44px] py-2.5 px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold rounded-full text-sm transition-colors text-center inline-flex items-center justify-center cursor-pointer"
                 >
                   {t.disableAction}
                 </button>
@@ -256,7 +242,7 @@ export function AnalyticsConsentBanner() {
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="w-full min-h-[44px] py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl text-sm transition-colors text-center inline-flex items-center justify-center cursor-pointer"
+                className="w-full min-h-[44px] py-2 px-4 bg-white/90 hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium rounded-full text-sm transition-colors text-center inline-flex items-center justify-center cursor-pointer"
               >
                 {t.closeAction}
               </button>

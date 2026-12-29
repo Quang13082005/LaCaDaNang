@@ -2,6 +2,7 @@ import React from "react";
 import { RentalSuggestion } from "@/components/rental/RentalSuggestion";
 import { PlaceCard } from "@/components/results/PlaceCard";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { SkeletonCard } from "@/components/shared/SkeletonCard";
 import { BottomActionBar } from "@/components/results/BottomActionBar";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { PlaceCardModel } from "@/lib/data/place-card-model";
@@ -58,27 +59,27 @@ export const ResultList: React.FC<ResultListProps> = ({
 
   return (
     <section
-      className="w-full space-y-4 pt-6 pb-28 sm:pb-32 pb-[calc(7rem+env(safe-area-inset-bottom,0px))]"
+      className="w-full space-y-4 pt-5 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))]"
       aria-label={t("results.region")}
     >
-      {/* Result Section Header / Context Row */}
+      {/* Result Section Header / Context Row (must contain zero buttons per one-hand-ux tests) */}
       <div className="pb-3 border-b border-slate-200/80 px-1">
         <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
           {contextTitle}
         </h2>
         {/* Truthful Count Information */}
         {status === "empty" && !isNearbyActive && (
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
             {t("results.zero")}
           </p>
         )}
         {status === "empty" && isNearbyActive && (
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
             {t("results.nearbyZero")}
           </p>
         )}
         {status === "success" && (
-          <p className="text-xs text-slate-500 font-medium mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
             {isNearbyActive
               ? t("results.nearbyCount", { count: places.length, radiusKm: radiusKm || 5 })
               : t("results.count", { count: places.length })}
@@ -90,69 +91,65 @@ export const ResultList: React.FC<ResultListProps> = ({
       {nearbyStatus === "inaccurate" && (
         <div
           role="status"
-          className="rounded-[14px] bg-amber-50 border border-amber-200/90 p-3 sm:p-3.5 text-xs text-amber-900 flex items-center justify-between gap-2"
+          className="rounded-2xl bg-amber-50 border border-amber-200/90 p-3.5 text-xs sm:text-sm text-amber-900 flex items-center justify-between gap-2"
         >
-          <p className="leading-relaxed">
-            {t("gps.warning.inaccurate")}
-          </p>
+          <p className="leading-relaxed">{t("gps.warning.inaccurate")}</p>
         </div>
       )}
 
       {nearbyStatus === "denied" && (
         <div
           role="status"
-          className="rounded-[14px] bg-slate-100 border border-slate-200/90 p-3 sm:p-3.5 text-xs text-slate-700 flex items-center justify-between gap-2"
+          className="rounded-2xl bg-slate-100 border border-slate-200/90 p-3.5 text-xs sm:text-sm text-slate-700 flex items-center justify-between gap-2"
         >
-          <p className="leading-relaxed">
-            {t("gps.warning.denied")}
-          </p>
+          <p className="leading-relaxed">{t("gps.warning.denied")}</p>
         </div>
       )}
 
       {nearbyStatus === "timeout" && (
         <div
           role="status"
-          className="rounded-[14px] bg-slate-100 border border-slate-200/90 p-3 sm:p-3.5 text-xs text-slate-700 flex items-center justify-between gap-2"
+          className="rounded-2xl bg-slate-100 border border-slate-200/90 p-3.5 text-xs sm:text-sm text-slate-700 flex items-center justify-between gap-2"
         >
-          <p className="leading-relaxed">
-            {t("gps.warning.timeout")}
-          </p>
+          <p className="leading-relaxed">{t("gps.warning.timeout")}</p>
         </div>
       )}
 
       {nearbyStatus === "unavailable" && (
         <div
           role="status"
-          className="rounded-[14px] bg-slate-100 border border-slate-200/90 p-3 sm:p-3.5 text-xs text-slate-700 flex items-center justify-between gap-2"
+          className="rounded-2xl bg-slate-100 border border-slate-200/90 p-3.5 text-xs sm:text-sm text-slate-700 flex items-center justify-between gap-2"
         >
-          <p className="leading-relaxed">
-            {t("gps.warning.unavailable")}
-          </p>
+          <p className="leading-relaxed">{t("gps.warning.unavailable")}</p>
         </div>
       )}
 
-      {/* Cards or Empty/Error States */}
+      {/* Cards, Skeleton Loading, or Empty/Error States */}
       <div className="min-h-[320px]" aria-busy={pending}>
         {pending ? (
-          <div role="status" className="rounded-[16px] border border-slate-200 bg-white p-6 text-slate-600">
-            {t("results.loading")}
+          <div role="status" className="space-y-4">
+            <p className="text-sm font-medium text-slate-600 px-1">{t("results.loading")}</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              <SkeletonCard />
+              <SkeletonCard />
+              <SkeletonCard />
+            </div>
           </div>
         ) : status === "error" ? (
-          <div role="alert" className="rounded-[16px] border border-slate-200 bg-white p-5 space-y-2">
-            <h3 className="font-semibold text-slate-900">{t("results.error.title")}</h3>
+          <div role="alert" className="laca-bento-card rounded-[22px] p-6 space-y-2 text-center">
+            <h3 className="font-bold text-slate-900">{t("results.error.title")}</h3>
             <p className="text-sm text-slate-600">{t("results.error.message")}</p>
           </div>
         ) : status === "empty" ? (
           isNearbyActive ? (
-            /* Dedicated Nearby Empty State */
             <div
               role="status"
-              className="rounded-[16px] border border-slate-200 bg-white p-6 sm:p-8 text-center space-y-2"
+              className="laca-bento-card rounded-[22px] p-6 sm:p-8 text-center space-y-2"
             >
               <h3 className="font-bold text-slate-900 text-base">
                 {t("nearby.empty.title")}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
                 {t("nearby.empty.message")}
               </p>
             </div>
@@ -160,7 +157,7 @@ export const ResultList: React.FC<ResultListProps> = ({
             <EmptyState />
           )
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {places.map((place, index) => (
               <PlaceCard
                 key={place.id}
@@ -176,7 +173,7 @@ export const ResultList: React.FC<ResultListProps> = ({
         )}
       </div>
 
-      {/* Rental Promotion: Shown at the bottom of all discovery intents (EAT, GO, STAY/WHERE) when places are present */}
+      {/* Rental Promotion: Shown at the bottom of discovery intents when places are present */}
       {status === "success" && places.length > 0 && <RentalSuggestion />}
       <BottomActionBar
         status={status}

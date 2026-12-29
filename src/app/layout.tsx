@@ -8,14 +8,29 @@ import { siteOrigin } from "@/lib/seo/site";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-be-vietnam-pro",
   display: "swap",
 });
 
+const HOME_TITLE = "La Cà Đà Nẵng — Gợi ý ăn uống, cà phê, vui chơi & lưu trú trong 3 chạm";
+const HOME_DESCRIPTION =
+  "La Cà Đà Nẵng giúp bạn tìm quán ăn ngon, cà phê, điểm vui chơi và lưu trú tại Đà Nẵng chỉ trong 3 lần chạm, kèm địa chỉ thực tế và chỉ đường Google Maps.";
+
+const verification: Metadata["verification"] =
+  process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION
+    ? {
+        ...(process.env.GOOGLE_SITE_VERIFICATION
+          ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+          : {}),
+        ...(process.env.BING_SITE_VERIFICATION
+          ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+          : {}),
+      }
+    : undefined;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
-  alternates: { canonical: siteOrigin() + "/" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -27,8 +42,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "La Cà Đà Nẵng — Gợi ý trong 3 lần chạm",
-    description: "Khám phá địa điểm ăn uống, vui chơi và trải nghiệm Đà Nẵng nhanh chóng trong tối đa 3 lần chạm.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     url: siteOrigin() + "/",
     type: "website",
     locale: "vi_VN",
@@ -43,13 +58,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "La Cà Đà Nẵng — Gợi ý trong 3 lần chạm",
-    description: "Khám phá địa điểm ăn uống, vui chơi và trải nghiệm Đà Nẵng nhanh chóng trong tối đa 3 lần chạm.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: ["/og/la-ca-da-nang-og.png"],
   },
-  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
-  title: "La Cà Đà Nẵng — Gợi ý trong 3 lần chạm",
-  description: "Khám phá địa điểm ăn uống, vui chơi và trải nghiệm Đà Nẵng nhanh chóng trong tối đa 3 lần chạm.",
+  verification,
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
 };
 
 export const viewport: Viewport = {
@@ -66,7 +81,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={beVietnamPro.variable}>
-      <body className="min-h-screen bg-white text-slate-900 antialiased font-sans">
+      <body className="min-h-screen text-slate-900 antialiased font-sans">
         <LocaleProvider>
           {children}
           <AnalyticsConsentBanner />
@@ -76,4 +91,3 @@ export default function RootLayout({
     </html>
   );
 }
-

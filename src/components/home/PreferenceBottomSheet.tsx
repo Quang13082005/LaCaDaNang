@@ -10,23 +10,19 @@ import { PREFERENCES_BY_INTENT } from "@/data/discovery-ui";
 const INTENT_THEMES = {
   NOW: {
     icon: Zap,
-    badgeBg: "bg-[#FEF08A] text-amber-700",
-    headerBg: "bg-amber-50/70",
+    badgeBg: "bg-amber-100 text-amber-700 ring-1 ring-amber-200",
   },
   EAT: {
     icon: Utensils,
-    badgeBg: "bg-[#FFEDD5] text-orange-600",
-    headerBg: "bg-orange-50/70",
+    badgeBg: "bg-orange-100 text-orange-600 ring-1 ring-orange-200",
   },
   GO: {
     icon: Compass,
-    badgeBg: "bg-[#E0F2FE] text-sky-600",
-    headerBg: "bg-sky-50/70",
+    badgeBg: "bg-sky-100 text-sky-600 ring-1 ring-sky-200",
   },
   STAY: {
     icon: Bed,
-    badgeBg: "bg-[#EDE9FE] text-purple-600",
-    headerBg: "bg-purple-50/70",
+    badgeBg: "bg-violet-100 text-violet-600 ring-1 ring-violet-200",
   },
 } as const;
 
@@ -85,27 +81,27 @@ export const PreferenceBottomSheet: React.FC<PreferenceBottomSheetProps> = ({
     <div className="fixed inset-0 z-50 flex flex-col justify-end">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs transition-opacity duration-200"
+        className="fixed inset-0 bg-slate-950/45 backdrop-blur-xs transition-opacity duration-200"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Sheet Container: Positioned directly in the comfortable lower thumb zone */}
+      {/* Liquid Glass Sheet Container in thumb zone */}
       <div
         ref={sheetRef}
         role="dialog"
         aria-modal="true"
         id="preference-panel-active"
         aria-labelledby="preference-sheet-title"
-        className="relative z-10 w-full max-w-lg mx-auto bg-white rounded-t-[24px] shadow-[0_-8px_30px_rgba(0,0,0,0.12)] border-t border-slate-200/90 p-4 sm:p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] space-y-3.5 animate-in slide-in-from-bottom duration-200"
+        className="laca-glass-bar relative z-10 w-full max-w-lg mx-auto rounded-t-[28px] border-t border-white/80 p-4 sm:p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] space-y-4 animate-in slide-in-from-bottom duration-200"
       >
         {/* Header Row */}
-        <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+          <div className="flex items-center gap-3 min-w-0">
             <div
-              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${theme.badgeBg}`}
+              className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${theme.badgeBg}`}
             >
-              <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+              <Icon className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <h3
@@ -114,7 +110,7 @@ export const PreferenceBottomSheet: React.FC<PreferenceBottomSheetProps> = ({
               >
                 {intentLabel} · {t("preference.sheetTitle")}
               </h3>
-              <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
+              <p className="text-xs text-slate-600 font-medium truncate mt-0.5">
                 {prompt}
               </p>
             </div>
@@ -126,14 +122,14 @@ export const PreferenceBottomSheet: React.FC<PreferenceBottomSheetProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t("preference.close")}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200/80 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-slate-600 hover:text-slate-900 bg-white/90 hover:bg-slate-100 border border-slate-200/80 transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 shadow-2xs"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Chips Grid: 2 columns on mobile, 3 on larger screens, thumb-reachable */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+        {/* Chips Grid: 2 columns on mobile, 3 on larger screens */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-0.5">
           {chips.map((chip) => {
             const labelKey = `pref.${chip.id}` as MessageKey;
             const translated = t(labelKey);

@@ -1,0 +1,37 @@
+name: Automated SEO AEO GEO Monitor
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Every Monday at 09:00 Asia/Ho_Chi_Minh (02:00 UTC)
+  workflow_dispatch:
+    inputs:
+      submit_indexnow:
+        description: "Submit updated URLs to IndexNow (Bing/Yandex)"
+        required: false
+        default: "false"
+
+jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run SEO, AEO & GEO automated audit
+        run: node scripts/seo-ops/audit.mjs
+
+      - name: Submit IndexNow URLs (optional)
+        if: ${{ github.event.inputs.submit_indexnow == 'true' }}
+        run: node scripts/seo-ops/indexnow-submit.mjs
+
+      - name: Upload SEO/AEO/GEO report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-aeo-geo-report
+          path: .seo-reports/
+          retention-days: 30

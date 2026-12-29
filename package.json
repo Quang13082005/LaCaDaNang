@@ -15,7 +15,11 @@
     "preview": "npm run build:worker && npm run scan:artifacts && opennextjs-cloudflare preview",
     "deploy": "npm run build:worker && npm run scan:artifacts && opennextjs-cloudflare deploy",
     "deploy:preview": "npm run build:worker && npm run scan:artifacts && opennextjs-cloudflare deploy --env preview",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "seo:audit": "node scripts/seo-ops/audit.mjs",
+    "seo:audit:local": "node scripts/seo-ops/audit.mjs --origin=http://127.0.0.1:3000",
+    "seo:indexnow": "node scripts/seo-ops/indexnow-submit.mjs",
+    "seo:indexnow:dry": "node scripts/seo-ops/indexnow-submit.mjs --dry-run"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
